@@ -1,0 +1,48 @@
+{
+  "name": "akela-erp",
+  "version": "1.0.0",
+  "description": "Akela Poultry ERP + CRM backend",
+  "scripts": {
+    "build": "prisma generate && tsc -p tsconfig.build.json && npm --prefix web ci --include=dev && npm --prefix web run build",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "test": "jest --runInBand",
+    "create-owner": "node dist/create-owner.js",
+    "reset-password": "node dist/reset-password.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@nestjs/common": "^11.2.12",
+    "@nestjs/core": "^11.2.12",
+    "@nestjs/platform-express": "^11.2.12",
+    "@prisma/adapter-pg": "^6.19.3",
+    "@prisma/client": "^6.19.3",
+    "argon2": "^0.44.0",
+    "helmet": "^9.0.0",
+    "pdfkit": "^0.17.1",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.2.12",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.8",
+    "@types/pdfkit": "^0.17.7",
+    "@types/supertest": "^7.2.1",
+    "dotenv": "^18.0.10",
+    "jest": "^30.5.2",
+    "prisma": "^6.19.3",
+    "supertest": "^7.3.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

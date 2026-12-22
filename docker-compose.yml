@@ -1,0 +1,12 @@
+# Local development only. Do not use these credentials in production.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: akela
+      POSTGRES_PASSWORD: akela_local_dev
+      POSTGRES_DB: akela_erp_dev
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+volumes:
+  pgdata:
