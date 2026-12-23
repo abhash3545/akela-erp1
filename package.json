@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Akela Poultry ERP + CRM backend",
   "scripts": {
-    "build": "prisma generate && tsc -p tsconfig.build.json && npm --prefix web ci --include=dev && npm --prefix web run build",
+    "build": "prisma generate && tsc -p tsconfig.build.json && npm --prefix web ci --include=dev && npm --prefix web run build && mkdir -p dist/web && cp -R web/out/. dist/web/",
     "start": "node dist/main.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "db:generate": "prisma generate",

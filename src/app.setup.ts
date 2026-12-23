@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { AllExceptionsFilter } from './common/all-exceptions.filter';
 
-const WEB_DIR = path.resolve(__dirname, '..', 'web', 'out');
+const WEB_DIR = existsSync(path.resolve(__dirname, 'web')) ? path.resolve(__dirname, 'web') : path.resolve(__dirname, '..', 'web', 'out');
 
 /** The exported pages contain inline scripts; allow exactly those by hash. */
 function inlineScriptHashes(dir: string): string[] {
