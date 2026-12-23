@@ -20,13 +20,8 @@ npm start                     # open http://localhost:3000
 
 The server also serves the screens in `web/`. Health checks: `/api/v1/health/ready`.
 
-## Hosting (for example Render + Neon)
-- Build: `npm ci --include=dev && npm run db:generate && npm run db:migrate && npm run build`
-- Start: `npm start`
-- Environment: `DATABASE_URL`, `NODE_ENV=production` (requires HTTPS)
-- Create the Owner from your own computer, after building:
-  `DATABASE_URL='<hosted connection string>' npm run create-owner`
-
+## Hosting
+See `docs/DEPLOY.md`: push to GitHub with `bash scripts/publish-to-github.sh <repo address>`, then create a Render Blueprint from the repository (`render.yaml`).
 Run one server instance only: the per-address login limit is held in memory.
 
 ## Migrations

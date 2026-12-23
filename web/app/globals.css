@@ -1,14 +1,49 @@
 @import "tailwindcss";
 
-body { @apply bg-stone-50 text-stone-900 antialiased; }
-@layer components {
-  .card { @apply rounded-xl border border-stone-200 bg-white p-4; }
-  .input { @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:outline-2 focus:outline-emerald-700; }
-  .btn { @apply inline-block rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-900 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:hover:bg-stone-300; }
-  .chip { @apply rounded-full border border-stone-300 bg-white px-3 py-1.5 text-sm transition-colors hover:border-emerald-800; }
-  .chip-on { @apply border-emerald-800 bg-emerald-800 text-white; }
-  .label { @apply mb-1 block text-xs font-medium text-stone-600; }
+/* Palette. The teal ramp replaces Tailwind's emerald so every existing link and focus colour follows the brand.
+   The grey ramp is cool and slightly green, so screens read as paper and ink rather than default grey.
+   Maize (grain gold) is reserved for the main action on a screen. */
+@theme {
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-emerald-50: #eef6f4; --color-emerald-100: #d5eae5; --color-emerald-200: #aed5cc; --color-emerald-300: #7fb9ae;
+  --color-emerald-400: #4f9a8d; --color-emerald-500: #2f7d70; --color-emerald-600: #1f6458; --color-emerald-700: #184f47;
+  --color-emerald-800: #123f3b; --color-emerald-900: #0e302d; --color-emerald-950: #091f1d;
+
+  --color-stone-50: #f6f8f7; --color-stone-100: #eef1f0; --color-stone-200: #e1e6e4; --color-stone-300: #ccd4d1;
+  --color-stone-400: #9aa6a2; --color-stone-500: #75827d; --color-stone-600: #5c6965; --color-stone-700: #435049;
+  --color-stone-800: #2b3632; --color-stone-900: #1a2321; --color-stone-950: #0f1614;
+
+  --color-maize-50: #fff8e1; --color-maize-100: #fdecb9; --color-maize-200: #f8da86; --color-maize-300: #f3c95a;
+  --color-maize-400: #edb93a; --color-maize-500: #e9a820; --color-maize-600: #cc8f12; --color-maize-700: #a06e0b;
 }
 
-button, a, select, input { @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600; }
-@media print { aside, header { display: none !important; } main { padding: 0 !important; } }
+@layer base {
+  body { @apply bg-stone-50 text-stone-900 antialiased; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+  h1, h2 { font-family: var(--font-display); letter-spacing: -0.015em; }
+  h1 { @apply text-2xl font-semibold text-stone-950; }
+  h2 { @apply text-base font-semibold text-stone-900; }
+  th { @apply text-xs font-semibold text-stone-600; }
+  ::selection { background: var(--color-maize-200); }
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-stone-200 bg-white p-4; }
+  .input { @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 transition-colors hover:border-stone-400 focus:border-emerald-700 focus:outline-2 focus:outline-offset-0 focus:outline-emerald-700/25; }
+  select.input { @apply appearance-none bg-[length:1rem] bg-[right_0.65rem_center] bg-no-repeat pr-9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%235c6965' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E"); }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-maize-500 px-4 py-2 text-sm font-semibold text-stone-950 shadow-[inset_0_-2px_0_rgba(0,0,0,0.12)] transition-colors hover:bg-maize-400 active:translate-y-px disabled:cursor-not-allowed disabled:bg-stone-200 disabled:text-stone-500 disabled:shadow-none; }
+  .chip { @apply inline-flex items-center rounded-full border border-stone-300 bg-white px-3.5 py-1.5 text-sm font-medium text-stone-700 transition-colors hover:border-emerald-700 hover:text-emerald-800; }
+  .chip-on { @apply border-emerald-800 bg-emerald-800 text-white hover:border-emerald-800 hover:text-white; }
+  .label { @apply mb-1 block text-xs font-medium text-stone-600; }
+  .pill { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .pill::before { content: ''; @apply size-1.5 rounded-full bg-current; }
+  .pill-good { @apply bg-emerald-50 text-emerald-700; }
+  .pill-bad { @apply bg-red-50 text-red-700; }
+  .pill-warn { @apply bg-maize-100 text-maize-700; }
+  .pill-quiet { @apply bg-stone-100 text-stone-600; }
+}
+
+button, a, select, input, textarea { @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media print { aside, header { display: none !important; } main { padding: 0 !important; } body { background: white; } }

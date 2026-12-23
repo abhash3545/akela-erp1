@@ -1,0 +1,18 @@
+# Render blueprint: Render reads this file when you create a "Blueprint" from your GitHub repository.
+# It creates one web service. The database is separate (see docs/DEPLOY.md), so you paste its address in once.
+services:
+  - type: web
+    name: akela-erp
+    runtime: node
+    plan: free                      # change to a paid plan before real use: free servers sleep when idle
+    region: singapore               # closest Render region to India; change if you prefer
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run db:migrate && npm start
+    healthCheckPath: /api/v1/health/ready
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false                 # Render asks you for this value. Paste your database connection string there.

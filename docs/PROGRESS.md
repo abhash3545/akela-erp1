@@ -91,3 +91,4 @@ Purchases and suppliers are excluded for now (owner's decision). Stock enters by
 - Invoices copy the order narration at issue time (new column `invoices.narration`, migration 20261219000000_narration). It can be edited on a live invoice and hidden when printing or opening the PDF (`?narration=0`).
 - Part 15: Sales Head can create orders and log visits (migration 20261220000000_sales_head_create).
 - Part 16: only Accountant (and Owner) creates customers; sales roles may order for and visit any customer; Accounts Manager edits submitted orders (migration 20261221000000_customer_rules).
+- Part 17: new visual design (teal and maize palette, Bricolage Grotesque and Public Sans, new shell, login page), render.yaml, docs/DEPLOY.md, scripts/publish-to-github.sh.

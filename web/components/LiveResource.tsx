@@ -1,5 +1,7 @@
 'use client';
 import Link from 'next/link';
+import { Pill } from './Pill';
+import { statusText } from '@/lib/format';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 import { categories, type FormField, type Option, type Resource, type Row } from '@/lib/resources';
@@ -19,6 +21,14 @@ const show = (key: string, v: unknown) =>
   : key === 'isActive' ? (v ? 'Active' : 'Inactive')
   : ['creditLimit', 'rate', 'unitCost', 'amount', 'total', 'taxable', 'tax', 'outstanding', 'overdue', 'available', 'current', 'd1_30', 'd31_60', 'd61_90', 'd90p', 'debit', 'credit', 'balance', 'monthSales', 'yearSales', 'sales', 'collections', 'expenses', 'cogs', 'profit', 'invoiced'].includes(key) && v !== null ? `₹${Number(v).toLocaleString('en-IN')}`
   : v === null || v === undefined || v === '' ? '—' : (words[String(v)] ?? String(v));
+
+/** Status columns show as a coloured pill. */
+function cellText(k: string, r: Row) {
+  const text = show(k, r[k]);
+  if ((k !== 'status' && k !== 'isActive') || text === '—') return text;
+  const raw = k === 'isActive' ? (r[k] ? 'Active' : 'Inactive') : String(r[k] ?? '');
+  return <Pill value={raw} label={text === raw ? statusText(raw) : text} />;
+}
 
 function download(name: string, columns: [string, string][], rows: Row[]) {
   // A leading quote stops spreadsheet programs from running cell text as a formula.
@@ -139,16 +149,16 @@ export function LiveResource({ config }: { config: Resource }) {
           <div className="col-span-full"><button className="btn" disabled={busy}>Save</button></div>
         </form>
       )}
-      <div className="card overflow-x-auto p-0">
+      <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
         <table className="w-full text-left text-sm">
-          <thead className="bg-stone-100 text-stone-600">
+          <thead className="border-b border-stone-200 bg-stone-50 text-stone-600">
             <tr>{config.columns.map(([h, k]) => <th key={h} className={`whitespace-nowrap px-4 py-3 font-medium${right(k)}`}>{h}</th>)}<th /></tr>
           </thead>
           <tbody>
             {visible.map((r) => (
-              <tr key={r.id} className="whitespace-nowrap border-t border-stone-100 hover:bg-stone-50">
-                {config.columns.map(([h, k], i) => <td key={h} className={`px-4 py-3${right(k)}`}>{i === 0 && config.link?.(r) ? <Link className="text-emerald-800 underline" href={config.link(r)!}>{show(k, r[k])}</Link> : show(k, r[k])}</td>)}
-                <td className="px-4">{config.canEdit?.(me) && <button className="text-emerald-800" onClick={() => open(r)}>Edit</button>}{config.rowAction && config.rowAction.show(r) && me && (me.isOwner || me.permissions.includes(config.rowAction.permission)) && <button className="text-emerald-800 underline" onClick={() => api(config.rowAction!.path(r), 'POST', {}).then(load).catch((e) => setError(e.message))}>{config.rowAction.label}</button>}</td>
+              <tr key={r.id} className="whitespace-nowrap border-t border-stone-100 transition-colors hover:bg-emerald-50/50">
+                {config.columns.map(([h, k], i) => <td key={h} className={`px-3.5 py-3${right(k)}`}>{i === 0 && config.link?.(r) ? <Link className="font-semibold text-emerald-800 underline decoration-emerald-800/30 underline-offset-2 hover:decoration-emerald-800" href={config.link(r)!}>{show(k, r[k])}</Link> : cellText(k, r)}</td>)}
+                <td className="px-4">{config.canEdit?.(me) && <button className="font-semibold text-emerald-800 hover:underline" onClick={() => open(r)}>Edit</button>}{config.rowAction && config.rowAction.show(r) && me && (me.isOwner || me.permissions.includes(config.rowAction.permission)) && <button className="text-emerald-800 underline" onClick={() => api(config.rowAction!.path(r), 'POST', {}).then(load).catch((e) => setError(e.message))}>{config.rowAction.label}</button>}</td>
               </tr>
             ))}
             {!shown.length && <tr><td colSpan={config.columns.length + 1} className="px-4 py-10 text-center text-stone-500">{!loaded ? 'Loading…' : query || Object.values(filter).some(Boolean) ? 'Nothing matches your search' : 'No records yet'}</td></tr>}

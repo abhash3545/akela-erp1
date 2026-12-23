@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { useMe } from '@/components/AuthContext';
 import { api } from '@/lib/api';
 import { can } from '@/lib/roles';
-import { inr, statusText } from '@/lib/format';
+import { Pill } from '@/components/Pill';
+import { inr } from '@/lib/format';
 
 type Home = {
   role: string;
@@ -22,26 +23,30 @@ export default function Dashboard() {
   useEffect(() => { api<Home>('/dashboard').then(setD).catch((e) => setError(e.message)); }, []);
   return (
     <>
-      <h1 className="text-2xl font-semibold">Dashboard</h1>
-      <p className="mb-4 text-sm text-stone-500">{me.role}</p>
-      {can(me, 'orders', 'new') && <Link href="/orders/new" className="btn mb-4">New order</Link>}
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-3xl">Hello, {me.name.split(' ')[0]}</h1>
+          <p className="mt-1 text-sm text-stone-600">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · {me.role}</p>
+        </div>
+        {can(me, 'orders', 'new') && <Link href="/orders/new" className="btn">New order</Link>}
+      </div>
       {error && <p role="alert" className="mb-4 text-red-700">{error}</p>}
       {!d && !error && <p className="text-stone-500">Loading…</p>}
       {d && (
         <>
-          <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="mb-6 overflow-hidden rounded-xl border border-stone-200 bg-white"><div className="-mb-px -mr-px grid grid-cols-2 lg:grid-cols-4">
             {d.tiles.map((t) => {
               const body = (
                 <>
-                  <p className="text-xs text-stone-500">{t.label}</p>
-                  <p className="mt-1 text-2xl font-semibold">{t.kind === 'money' ? inr(t.value) : t.kind === 'number' ? Number(t.value).toLocaleString('en-IN') : t.value}</p>
+                  <p className="text-sm text-stone-600">{t.label}</p>
+                  <p className="mt-2 font-[family-name:var(--font-display)] text-[1.7rem] font-semibold leading-none text-stone-950">{t.kind === 'money' ? inr(t.value) : t.kind === 'number' ? Number(t.value).toLocaleString('en-IN') : t.value}</p>
                 </>
               );
               return t.href
-                ? <Link key={t.label} href={t.href} className="card block transition-colors hover:border-emerald-700">{body}</Link>
-                : <div key={t.label} className="card">{body}</div>;
+                ? <Link key={t.label} href={t.href} className="block border-b border-r border-stone-200 p-5 transition-colors hover:bg-emerald-50">{body}</Link>
+                : <div key={t.label} className="border-b border-r border-stone-200 p-5">{body}</div>;
             })}
-          </div>
+          </div></div>
           {d.actions.length > 0 && (
             <div className="mb-6 flex flex-wrap gap-2">
               {d.actions.map((a) => <Link key={a.href + a.label} href={a.href} className="chip">{a.label}</Link>)}
@@ -84,7 +89,7 @@ export default function Dashboard() {
                   <tbody>{d.recentOrders.map((o) => (
                     <tr key={o.id} className="border-t border-stone-100">
                       <td className="px-4 py-2"><Link className="text-emerald-800 underline" href={`/orders/view/?id=${o.id}`}>{o.number}</Link></td>
-                      <td className="px-4 py-2">{o.date}</td><td className="px-4 py-2">{o.customer}</td><td className="px-4 py-2">{o.bags}</td><td className="px-4 py-2">{statusText(o.status)}</td>
+                      <td className="px-4 py-2">{o.date}</td><td className="px-4 py-2">{o.customer}</td><td className="px-4 py-2">{o.bags}</td><td className="px-4 py-2"><Pill value={o.status} /></td>
                     </tr>))}</tbody>
                 </table>
               </div>
